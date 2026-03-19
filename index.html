@@ -7,34 +7,49 @@
     <style>
         body {
             margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f5f5f5;
+            font-family: Arial;
+            background: #f1f3f6;
         }
 
         header {
-            background: linear-gradient(90deg, #ff6a00, #ee0979);
-            padding: 15px;
+            background: #2874f0;
             color: white;
+            padding: 10px 20px;
         }
 
-        nav {
+        .nav {
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
 
-        nav a {
-            color: white;
-            margin: 10px;
-            text-decoration: none;
+        .logo {
+            font-size: 22px;
             font-weight: bold;
         }
 
+        .search {
+            width: 40%;
+        }
+
+        .search input {
+            width: 100%;
+            padding: 8px;
+            border-radius: 5px;
+            border: none;
+        }
+
+        .links a {
+            color: white;
+            margin: 10px;
+            text-decoration: none;
+        }
+
+        /* HERO */
         .hero {
+            background: linear-gradient(90deg, #ff9a9e, #fad0c4);
+            padding: 50px;
             text-align: center;
-            padding: 80px 20px;
-            background: linear-gradient(120deg, #89f7fe, #66a6ff);
-            color: black;
         }
 
         .hero h1 {
@@ -43,41 +58,44 @@
 
         .hero button {
             padding: 10px 20px;
-            background: #ff6a00;
+            background: black;
             color: white;
             border: none;
-            border-radius: 5px;
             cursor: pointer;
         }
 
-        .categories {
+        /* PRODUCTS */
+        .products {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(4, 1fr);
             gap: 20px;
-            padding: 30px;
+            padding: 20px;
         }
 
-        .cat-card {
-            padding: 30px;
+        .card {
+            background: white;
+            padding: 15px;
             text-align: center;
-            color: white;
             border-radius: 10px;
-            font-size: 18px;
-            font-weight: bold;
-            cursor: pointer;
+            box-shadow: 0 0 10px lightgray;
             transition: 0.3s;
         }
 
-        .cat-card:hover {
+        .card:hover {
             transform: scale(1.05);
         }
 
-        .c1 { background: #ff9a9e; }
-        .c2 { background: #a18cd1; }
-        .c3 { background: #fbc2eb; }
-        .c4 { background: #84fab0; }
-        .c5 { background: #f6d365; }
-        .c6 { background: #fccb90; }
+        .card img {
+            width: 80px;
+        }
+
+        .card button {
+            background: #2874f0;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
 
         footer {
             text-align: center;
@@ -86,43 +104,71 @@
             color: white;
         }
     </style>
-
 </head>
 
 <body>
 
 <header>
-    <nav>
-        <h2>🛒 Daily Mart</h2>
-        <div>
+    <div class="nav">
+        <div class="logo">🛒 Daily Mart</div>
+
+        <div class="search">
+            <input type="text" placeholder="Search products...">
+        </div>
+
+        <div class="links">
             <a href="index.html">Home</a>
             <a href="products.html">Products</a>
             <a href="cart.html">Cart</a>
-            <a href="contact.html">Contact</a>
         </div>
-    </nav>
+    </div>
 </header>
 
 <section class="hero">
-    <h1>Welcome to Daily Mart</h1>
-    <p>Everything you need in one place 🛍️</p>
+    <h1>Big Sale is Live 🔥</h1>
+    <p>Shop clothes, electronics & more</p>
     <a href="products.html">
         <button>Shop Now</button>
     </a>
 </section>
 
-<section class="categories">
-    <div class="cat-card c1">👕 Clothing</div>
-    <div class="cat-card c2">👟 Shoes</div>
-    <div class="cat-card c3">👜 Accessories</div>
-    <div class="cat-card c4">🏏 Sports</div>
-    <div class="cat-card c5">🎧 Electronics</div>
-    <div class="cat-card c6">🏠 Decoration</div>
+<section class="products">
+
+    <div class="card">
+        <img src="https://cdn-icons-png.flaticon.com/512/892/892458.png">
+        <h3>T-Shirt</h3>
+        <p>₹499</p>
+        <button onclick="addToCart('T-Shirt',499)">Add</button>
+    </div>
+
+    <div class="card">
+        <img src="https://cdn-icons-png.flaticon.com/512/2589/2589903.png">
+        <h3>Shoes</h3>
+        <p>₹999</p>
+        <button onclick="addToCart('Shoes',999)">Add</button>
+    </div>
+
+    <div class="card">
+        <img src="https://cdn-icons-png.flaticon.com/512/1041/1041916.png">
+        <h3>Headphones</h3>
+        <p>₹1999</p>
+        <button onclick="addToCart('Headphones',1999)">Add</button>
+    </div>
+
+    <div class="card">
+        <img src="https://cdn-icons-png.flaticon.com/512/1077/1077063.png">
+        <h3>Watch</h3>
+        <p>₹1499</p>
+        <button onclick="addToCart('Watch',1499)">Add</button>
+    </div>
+
 </section>
 
 <footer>
-    <p>© 2026 Daily Mart | All Rights Reserved</p>
+    <p>© 2026 Daily Mart</p>
 </footer>
+
+<script src="script.js"></script>
 
 </body>
 </html>
